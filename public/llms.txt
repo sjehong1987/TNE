@@ -1,14 +1,19 @@
-# COREQ SOLUTIONS NZ
+# Coreq Systems NZ
 
-## About
-COREQ SOLUTIONS NZ provides agile, sustainable, and reliable EV solutions for New Zealand agriculture.
-We specialize in custom-built electric machinery for orchards, maximizing efficiency without damaging trees.
+> New Zealand supplier of SUNGBOO electric orchard machinery, RTK-GNSS autonomous sprayers and LFP battery systems, with demonstrations and service based in Hawke's Bay.
 
-## Key Offerings
-- Custom Built Machinery: Tailor-made for your orchard's specific needs.
-- Unified Energy Platform: Seamless integration with existing systems.
-- Local Support: Dedicated support team in New Zealand.
-- LFP Battery Technology: Safe, long-lasting, and efficient power.
+## Machinery
+- [Electric orchard machinery](https://www.coreq.co.nz/machinery): SUNGBOO electric lifting platforms (SB-7500, SB-8000N boom lift), crawler carrier (SB-3500), transport vehicles (SB-9000, SEV-500) and the SB-1000SS RTK-GNSS autonomous 1,000 L sprayer. SB-T1000 autonomous crawler flail mower coming 2027.
+
+## Energy
+- [LFP batteries and energy systems](https://www.coreq.co.nz/battery-tech): LFP batteries for forklifts, golf carts and machinery; solar, wind and custom battery packages.
+
+## Support
+- [Service](https://www.coreq.co.nz/service): local technicians in Hawke's Bay, on-site demonstrations, modular repairs.
+- [Book a demo](https://www.coreq.co.nz/book-demo)
+- [About us](https://www.coreq.co.nz/our-story)
 
 ## Contact
-Website: https://greendrive.co.nz
+- Email: noah.s@coreq.co.nz
+- Phone: +64 27 500 7762
+- Region: Hawke's Bay, New Zealand

@@ -14,9 +14,9 @@ const BatteryTech: React.FC = () => {
         
         <div className="text-center max-w-3xl mx-auto mb-20">
            <div className="inline-block px-3 py-1 bg-mh-blue/20 text-mh-blue rounded-full text-xs font-bold uppercase tracking-widest mb-4">Core Technology</div>
-           <h2 className="text-4xl md:text-5xl font-extrabold mb-6">
-              Advanced Energy Solutions.
-           </h2>
+           <h1 className="text-4xl md:text-5xl font-extrabold mb-6">
+              LFP Batteries &amp; Advanced Energy Solutions.
+           </h1>
            <p className="text-slate-400 text-lg">
               From replacing lead-acid in your fleet to generating off-grid power, we provide the complete energy ecosystem.
            </p>

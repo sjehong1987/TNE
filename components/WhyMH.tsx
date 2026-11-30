@@ -10,7 +10,7 @@ const WhyMH: React.FC = () => {
         {/* Header Section */}
         <div className="text-center max-w-4xl mx-auto mb-20">
           <h4 className="text-mh-blue font-bold tracking-wider uppercase mb-4">Our Purpose</h4>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
             Nature Powered by <br />
             <span className="text-mh-green relative">
                Technology.
@@ -18,7 +18,7 @@ const WhyMH: React.FC = () => {
                   <path d="M0 5 Q 50 10 100 5" stroke="currentColor" strokeWidth="8" fill="none" />
                </svg>
             </span>
-          </h2>
+          </h1>
           <p className="text-xl text-slate-500 max-w-2xl mx-auto">
             Bridging the gap between New Zealand’s green potential and advanced agricultural innovation.
           </p>
@@ -102,7 +102,7 @@ const WhyMH: React.FC = () => {
                             We envision a future where the roar of diesel engines in orchards is replaced by the quiet hum of electric motors.
                          </p>
                          <p className="mt-4 text-slate-300 leading-relaxed text-lg">
-                            COREQ SOLUTIONS NZ is here to lead that transition, ensuring that the work we do on the land is as clean as the land itself.
+                            Coreq Systems NZ is here to lead that transition, ensuring that the work we do on the land is as clean as the land itself.
                          </p>
                       </div>
                   </div>

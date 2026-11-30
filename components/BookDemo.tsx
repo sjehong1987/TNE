@@ -87,9 +87,9 @@ const BookDemo: React.FC = () => {
               
               {/* Text Side */}
               <div className="lg:w-1/2 p-10 md:p-16 flex flex-col justify-center">
-                 <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-6">
+                 <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-6">
                     See It in <br/><span className="text-mh-green">Action.</span>
-                 </h2>
+                 </h1>
                  <p className="text-slate-300 text-lg mb-8 max-w-md">
                     Demonstrations are available. Come visit our site anytime to see the equipment in person and request a live demonstration.
                  </p>
@@ -154,7 +154,7 @@ const BookDemo: React.FC = () => {
                           name="company"
                           value={formData.company}
                           onChange={handleChange}
-                          placeholder="ex) COREQ SOLUTIONS NZ" 
+                          placeholder="e.g. Your Orchard Ltd" 
                           className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-mh-green transition-all" 
                        />
                     </div>

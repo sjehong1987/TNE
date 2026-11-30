@@ -16,7 +16,7 @@ const Home: React.FC = () => {
               Explore Our Solutions
             </h2>
             <p className="text-slate-600 text-lg">
-              Discover how COREQ SOLUTIONS NZ is revolutionizing orchard management with sustainable technology.
+              Coreq Systems NZ supplies SUNGBOO electric orchard platforms, transport vehicles and autonomous sprayers to New Zealand growers, backed by LFP battery expertise and local support in Hawke's Bay.
             </p>
           </div>
 

@@ -7,9 +7,9 @@ const Service: React.FC = () => {
       <div className="container mx-auto px-6">
         
         <div className="max-w-4xl mx-auto text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-extrabold text-mh-dark mb-4">
-            We Keep You Running. <span className="text-mh-blue">Guaranteed.</span>
-          </h2>
+          <h1 className="text-4xl md:text-5xl font-extrabold text-mh-dark mb-4">
+            We Keep You Running. <span className="text-mh-blue">Locally.</span>
+          </h1>
           <p className="text-lg text-slate-600">
              Imported machines usually mean long wait times for repairs. Not with us.
              We built a local support network to ensure harvest never stops.

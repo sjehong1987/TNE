@@ -58,7 +58,7 @@ const Navigation: React.FC<NavigationProps> = ({ scrolled }) => {
           {customLogo || IMAGES.logo ? (
             <img 
               src={customLogo || IMAGES.logo} 
-              alt="COREQ SOLUTIONS NZ" 
+              alt="Coreq Systems NZ" 
               className="h-16 w-auto object-contain max-w-[200px]"
             />
           ) : (

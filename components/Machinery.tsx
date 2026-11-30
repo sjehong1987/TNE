@@ -3,6 +3,10 @@ import { ArrowUp, Truck, Scan, Check, MousePointerClick, ChevronLeft, ChevronRig
 import { Link } from 'react-router-dom';
 import { MachineItem } from '../types';
 import { ProductService, Product } from '../services/productService';
+import { getPreloaded } from '../services/preload';
+
+const preloadedByCategory = (category: Product['category']): Product[] =>
+  (getPreloaded().products || []).filter((p: Product) => p.category === category);
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 
 // --- Product Card Component ---
@@ -206,9 +210,9 @@ const ProductModal = ({ product, isOpen, onClose, icon: Icon }: { product: Produ
 
 // --- Main Component ---
 const Machinery: React.FC = () => {
-  const [liftingPlatforms, setLiftingPlatforms] = useState<Product[]>([]);
-  const [transportVehicles, setTransportVehicles] = useState<Product[]>([]);
-  const [sprayer, setSprayer] = useState<Product | null>(null);
+  const [liftingPlatforms, setLiftingPlatforms] = useState<Product[]>(() => preloadedByCategory('Lifting Platform'));
+  const [transportVehicles, setTransportVehicles] = useState<Product[]>(() => preloadedByCategory('Transport Vehicle'));
+  const [sprayer, setSprayer] = useState<Product | null>(() => preloadedByCategory('Autonomous Sprayer')[0] || null);
   
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -244,12 +248,13 @@ const Machinery: React.FC = () => {
         {/* Main Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-20">
           <h4 className="text-mh-green font-bold tracking-wider uppercase mb-4">Our Fleet</h4>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-mh-dark mb-6">
-             Machinery Built for Agility.
-          </h2>
+          <h1 className="text-4xl md:text-5xl font-extrabold text-mh-dark mb-6">
+             Electric Orchard Machinery, Built for Agility.
+          </h1>
           <p className="text-lg text-slate-600">
-            Customized by a leading Korean manufacturer specifically for NZ terrain. 
-            Discover our specialized electric solutions designed to transform your harvest.
+            Built by SUNGBOO Industry in Korea and set up for New Zealand row widths and terrain: electric
+            orchard lifting platforms, crawler carriers, transport vehicles and RTK-GNSS autonomous sprayers,
+            with demonstrations and service from our team in Hawke's Bay.
           </p>
         </div>
 
@@ -315,6 +320,79 @@ const Machinery: React.FC = () => {
             </div>
           </div>
         )}
+
+        {/* Coming soon: SB-T1000 */}
+        <div className="mb-24 scroll-mt-28" id="autonomous-mower">
+          <div className="bg-mh-dark rounded-3xl p-8 md:p-12 text-white grid md:grid-cols-2 gap-10 items-center">
+            <div>
+              <span className="inline-block px-3 py-1 bg-mh-green text-mh-dark rounded-full text-xs font-bold uppercase tracking-widest mb-4">Coming 2027</span>
+              <h2 className="text-3xl md:text-4xl font-extrabold mb-4">SB-T1000 Autonomous Crawler Flail Mower</h2>
+              <p className="text-slate-300 mb-6">
+                A 980&nbsp;mm flail mower on a rubber crawler that follows a mapped route by RTK-GNSS, then returns to its
+                start point when the job is done or the battery runs low. Built for orchard rows, vineyard headlands and
+                sloping ground.
+              </p>
+              <ul className="grid grid-cols-2 gap-3 text-sm text-slate-200 mb-8">
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-mh-green" /> 980&nbsp;mm cutting width</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-mh-green" /> RTK-GNSS + IMU guidance</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-mh-green" /> 13HP engine, 48V LFP drive</li>
+                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-mh-green" /> App control + RF e-stop</li>
+              </ul>
+              <Link to="/book-demo" className="inline-block bg-mh-green text-mh-dark px-6 py-3 rounded-full font-bold hover:bg-mh-accent transition-colors">
+                Register your interest
+              </Link>
+            </div>
+            <div className="text-slate-300 text-sm leading-relaxed bg-white/5 rounded-2xl p-6 border border-white/10">
+              <p className="font-bold text-white mb-2">Why autonomous mowing?</p>
+              <p>
+                Inter-row mowing is repetitive, seasonal and hard to staff. Running it on a mapped route frees your team
+                for pruning, thinning and harvest, the work that needs people.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* FAQ */}
+        <div className="max-w-3xl mx-auto mb-8" id="faq">
+          <h2 className="text-3xl font-extrabold text-mh-dark mb-8 text-center">Frequently asked questions</h2>
+          <div className="space-y-4">
+            <details className="bg-white rounded-2xl border border-slate-100 p-6 group">
+              <summary className="font-bold text-mh-dark cursor-pointer">Who manufactures the machinery?</summary>
+              <p className="text-slate-600 mt-3">
+                Our platforms, carriers and autonomous sprayers are made by SUNGBOO Industry Co., Ltd. in Korea. Coreq Systems NZ
+                imports, sets up and supports them in New Zealand.
+              </p>
+            </details>
+            <details className="bg-white rounded-2xl border border-slate-100 p-6">
+              <summary className="font-bold text-mh-dark cursor-pointer">Can I see a machine working before I buy?</summary>
+              <p className="text-slate-600 mt-3">
+                Yes. We run on-site demonstrations in Hawke's Bay and can arrange a trial in your own rows.{' '}
+                <Link to="/book-demo" className="text-mh-green font-bold">Book a demo</Link>.
+              </p>
+            </details>
+            <details className="bg-white rounded-2xl border border-slate-100 p-6">
+              <summary className="font-bold text-mh-dark cursor-pointer">Will the machines fit my row spacing?</summary>
+              <p className="text-slate-600 mt-3">
+                Most of our orchard platforms are 1.2–1.4&nbsp;m wide, compact enough for narrow rows. Tell us your row
+                spacing and canopy height and we will recommend a model.
+              </p>
+            </details>
+            <details className="bg-white rounded-2xl border border-slate-100 p-6">
+              <summary className="font-bold text-mh-dark cursor-pointer">What batteries do the machines use?</summary>
+              <p className="text-slate-600 mt-3">
+                LFP (lithium iron phosphate) batteries: no watering, no gassing, and a much longer cycle life than lead-acid.
+                See our <Link to="/battery-tech" className="text-mh-green font-bold">battery technology</Link>.
+              </p>
+            </details>
+            <details className="bg-white rounded-2xl border border-slate-100 p-6">
+              <summary className="font-bold text-mh-dark cursor-pointer">How is servicing handled?</summary>
+              <p className="text-slate-600 mt-3">
+                Our technicians are based in Hawke's Bay, and we partner with local forklift specialists for wider coverage.
+                The modular electric design means most repairs are part swaps rather than engine rebuilds.
+              </p>
+            </details>
+          </div>
+        </div>
       </div>
 
       {/* Product Detail Modal */}

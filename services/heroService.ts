@@ -20,7 +20,7 @@ export interface HeroProduct {
   link: string;
 }
 
-const initialSlides: HeroSlide[] = [
+export const initialSlides: HeroSlide[] = [
   {
     id: 1,
     image: IMAGES.hero.slide1,
@@ -55,7 +55,7 @@ const initialSlides: HeroSlide[] = [
   }
 ];
 
-const initialProducts: HeroProduct[] = [
+export const initialHeroProducts: HeroProduct[] = [
   {
     id: 1,
     title: "Electric Platforms",
@@ -100,9 +100,9 @@ const saveLocalSlides = (slides: HeroSlide[]) => {
 const getLocalProducts = (): HeroProduct[] => {
   const stored = localStorage.getItem(LOCAL_STORAGE_PRODUCTS_KEY);
   if (stored) {
-    try { return JSON.parse(stored); } catch (e) { return initialProducts; }
+    try { return JSON.parse(stored); } catch (e) { return initialHeroProducts; }
   }
-  return initialProducts;
+  return initialHeroProducts;
 };
 
 const saveLocalProducts = (products: HeroProduct[]) => {
@@ -151,7 +151,7 @@ export const HeroService = {
       if (!data || data.length === 0) {
         const { data: insertedData, error: insertError } = await supabase
           .from('hero_products')
-          .insert(initialProducts)
+          .insert(initialHeroProducts)
           .select();
         if (insertError) throw insertError;
         return insertedData as HeroProduct[];
@@ -176,7 +176,7 @@ export const HeroService = {
 
   reset: async (customSlides?: HeroSlide[], customProducts?: HeroProduct[]) => {
     const slidesToInsert = customSlides || initialSlides;
-    const productsToInsert = customProducts || initialProducts;
+    const productsToInsert = customProducts || initialHeroProducts;
     
     if (!isSupabaseConnected) {
       saveLocalSlides(slidesToInsert);

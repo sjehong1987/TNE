@@ -8,7 +8,7 @@ export interface Product extends MachineItem {
 }
 
 // Helper to convert initial data to Product format
-const initialProducts: Product[] = [
+export const initialProducts: Product[] = [
   ...liftingPlatforms.map(item => ({ ...item, category: 'Lifting Platform' as const })),
   ...transportVehicles.map(item => ({ ...item, category: 'Transport Vehicle' as const })),
   {

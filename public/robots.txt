@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
-Sitemap: https://greendrive.co.nz/sitemap.xml
+Disallow: /admin
+
+Sitemap: https://www.coreq.co.nz/sitemap.xml

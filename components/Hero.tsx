@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2, Leaf, Clock, Zap, Sun, Wind, Battery } from '
 import { Link } from 'react-router-dom';
 import { IMAGES } from '../images';
 import { HeroService, HeroSlide, HeroProduct } from '../services/heroService';
+import { getPreloaded } from '../services/preload';
 
 const iconMap: Record<string, React.ElementType> = {
   Zap, Battery, Sun, Wind, Leaf, Clock, CheckCircle2
@@ -11,8 +12,8 @@ const iconMap: Record<string, React.ElementType> = {
 const Hero: React.FC = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
-  const [slides, setSlides] = useState<HeroSlide[]>([]);
-  const [products, setProducts] = useState<HeroProduct[]>([]);
+  const [slides, setSlides] = useState<HeroSlide[]>(() => getPreloaded().heroSlides || []);
+  const [products, setProducts] = useState<HeroProduct[]>(() => getPreloaded().heroProducts || []);
 
   useEffect(() => {
     const loadHeroData = async () => {

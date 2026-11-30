@@ -1,5 +1,4 @@
 import React from 'react';
-import { Leaf, Facebook, Instagram, Linkedin, Twitter } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { IMAGES } from '../images';
 import Logo from './Logo';
@@ -18,7 +17,7 @@ const Footer: React.FC = () => {
                {customLogo || IMAGES.logo ? (
                   <img 
                     src={customLogo || IMAGES.logo} 
-                    alt="COREQ SOLUTIONS NZ" 
+                    alt="Coreq Systems NZ" 
                     className="h-16 w-auto object-contain max-w-[200px]"
                   />
                ) : (
@@ -26,14 +25,8 @@ const Footer: React.FC = () => {
                )}
             </Link>
             <p className="text-slate-400 max-w-sm mb-6">
-              The smart fit for any orchard environment. Bringing agility, sustainability, and reliability to New Zealand horticulture.
+              New Zealand supplier of SUNGBOO electric orchard machinery, RTK-GNSS autonomous sprayers and LFP battery systems. Demonstrations and service based in Hawke's Bay.
             </p>
-            <div className="flex gap-4">
-               <a href="https://www.facebook.com/greendrivenz" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-mh-green hover:text-mh-dark transition-all"><Facebook className="w-5 h-5" /></a>
-               <a href="https://www.instagram.com/greendrivenz" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-mh-green hover:text-mh-dark transition-all"><Instagram className="w-5 h-5" /></a>
-               <a href="https://www.linkedin.com/company/greendrivenz" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-mh-green hover:text-mh-dark transition-all"><Linkedin className="w-5 h-5" /></a>
-               <a href="https://twitter.com/greendrivenz" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-mh-green hover:text-mh-dark transition-all"><Twitter className="w-5 h-5" /></a>
-            </div>
           </div>
 
           <div>
@@ -43,8 +36,8 @@ const Footer: React.FC = () => {
                 <li><Link to="/machinery" className="hover:text-mh-green transition-colors">Machinery</Link></li>
                 <li><Link to="/battery-tech" className="hover:text-mh-green transition-colors">Battery Tech</Link></li>
                 <li><Link to="/gallery" className="hover:text-mh-green transition-colors">Gallery</Link></li>
-                <li><Link to="/admin" className="hover:text-mh-green transition-colors">Admin Dashboard</Link></li>
-                <li><Link to="/service" className="hover:text-mh-green transition-colors">Service Guarantee</Link></li>
+                <li><Link to="/service" className="hover:text-mh-green transition-colors">Service &amp; Support</Link></li>
+                <li><Link to="/book-demo" className="hover:text-mh-green transition-colors">Book a Demo</Link></li>
              </ul>
           </div>
 
@@ -52,8 +45,8 @@ const Footer: React.FC = () => {
              <h5 className="font-bold text-lg mb-6 text-white">Contact</h5>
              <ul className="space-y-4 text-slate-400">
                 <li>Hawke's Bay, New Zealand</li>
-                <li>noah.s@coreq.co.nz</li>
-                <li>+64 27 500 7762</li>
+                <li><a href="mailto:noah.s@coreq.co.nz" className="hover:text-mh-green transition-colors">noah.s@coreq.co.nz</a></li>
+                <li><a href="tel:+64275007762" className="hover:text-mh-green transition-colors">+64 27 500 7762</a></li>
                 <li className="pt-4">
                    <span className="inline-block w-3 h-3 bg-mh-green rounded-full mr-2 animate-pulse"></span>
                    Site Visit & Demo Available
@@ -63,7 +56,7 @@ const Footer: React.FC = () => {
         </div>
 
         <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm">
-           <p>&copy; {new Date().getFullYear()} COREQ SOLUTIONS NZ. All rights reserved.</p>
+           <p>&copy; {new Date().getFullYear()} Coreq Systems NZ. All rights reserved.</p>
            <p>Designed for NZ Orchards.</p>
         </div>
       </div>
