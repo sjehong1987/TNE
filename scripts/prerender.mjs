@@ -26,7 +26,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 const stripDataImages = (rows) =>
   (rows || []).map((r) => {
     const out = { ...r };
-    for (const k of ['image']) if (typeof out[k] === 'string' && out[k].startsWith('data:')) out[k] = '';
+    for (const k of ['image']) if (typeof out[k] === 'string' && out[k].startsWith('data:')) out[k] = undefined;
     if (Array.isArray(out.images)) out.images = out.images.filter((u) => typeof u === 'string' && !u.startsWith('data:'));
     return out;
   });
