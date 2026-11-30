@@ -37,7 +37,7 @@ begin
   for r in
     select policyname, tablename from pg_policies
     where schemaname = 'public'
-      and tablename in ('products', 'hero_slides', 'hero_products', 'settings', 'gallery')
+      and tablename in ('products', 'hero', 'hero_slides', 'hero_products', 'settings', 'gallery')
   loop
     execute format('drop policy %I on public.%I', r.policyname, r.tablename);
   end loop;
@@ -47,7 +47,7 @@ end $$;
 do $$
 declare t text;
 begin
-  foreach t in array array['products', 'hero_slides', 'hero_products', 'settings'] loop
+  foreach t in array array['products', 'hero', 'hero_slides', 'hero_products', 'settings'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('create policy "public read" on public.%I for select to anon, authenticated using (true)', t);
     execute format('create policy "admin write" on public.%I for all to authenticated using (public.is_admin()) with check (public.is_admin())', t);
@@ -71,5 +71,5 @@ commit;
 
 -- Check: should list the new policies only.
 select tablename, policyname, cmd, roles from pg_policies
-where schemaname = 'public' and tablename in ('products', 'hero_slides', 'hero_products', 'settings', 'gallery')
+where schemaname = 'public' and tablename in ('products', 'hero', 'hero_slides', 'hero_products', 'settings', 'gallery')
 order by tablename, policyname;

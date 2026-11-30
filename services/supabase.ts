@@ -17,4 +17,10 @@ if (!isSupabaseConnected) {
   console.warn('Supabase credentials missing or invalid. The app will use local fallback data. Please set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in your environment variables for production.');
 }
 
+// Invite and password-reset emails land on /admin with "#...type=invite|recovery" in the URL.
+// Read it before the Supabase client consumes and clears the hash.
+const initialHash = typeof window !== 'undefined' ? window.location.hash : '';
+const linkTypeMatch = initialHash.match(/[#&]type=(invite|recovery)/);
+export const authLinkType: 'invite' | 'recovery' | null = linkTypeMatch ? (linkTypeMatch[1] as 'invite' | 'recovery') : null;
+
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);

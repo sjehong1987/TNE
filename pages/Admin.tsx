@@ -6,7 +6,7 @@ import { Check, Trash2, RefreshCw, AlertCircle, Lock, LogIn, Plus, Edit2, X, Upl
 import { useCustomLogo } from '../hooks/useCustomLogo';
 import { IMAGES } from '../images';
 import Logo from '../components/Logo';
-import { supabase, isSupabaseConnected } from '../services/supabase';
+import { supabase, isSupabaseConnected, authLinkType } from '../services/supabase';
 
 const AdminPage: React.FC = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -15,6 +15,10 @@ const AdminPage: React.FC = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
+  const [needsNewPassword, setNeedsNewPassword] = useState<boolean>(authLinkType !== null);
+  const [newPassword, setNewPassword] = useState('');
+  const [newPassword2, setNewPassword2] = useState('');
+  const [notice, setNotice] = useState('');
 
   // Supabase Auth session: the database only accepts admin changes from a signed-in admin account.
   useEffect(() => {
@@ -26,8 +30,9 @@ const AdminPage: React.FC = () => {
       setIsAuthenticated(!!data.session);
       setAuthChecked(true);
     });
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       setIsAuthenticated(!!session);
+      if (event === 'PASSWORD_RECOVERY') setNeedsNewPassword(true);
     });
     return () => sub.subscription.unsubscribe();
   }, []);
@@ -149,6 +154,38 @@ const AdminPage: React.FC = () => {
       return;
     }
     setPassword('');
+  };
+
+  const handleSetPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    if (newPassword.length < 10) {
+      setError('Use at least 10 characters.');
+      return;
+    }
+    if (newPassword !== newPassword2) {
+      setError('The two passwords do not match.');
+      return;
+    }
+    const { error: updateError } = await supabase.auth.updateUser({ password: newPassword });
+    if (updateError) {
+      setError(updateError.message);
+      return;
+    }
+    setNewPassword('');
+    setNewPassword2('');
+    setNeedsNewPassword(false);
+  };
+
+  const handleForgotPassword = async () => {
+    setError('');
+    setNotice('');
+    if (!email.trim()) {
+      setError('Enter your email first.');
+      return;
+    }
+    await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/admin` });
+    setNotice('If that email is an admin account, a reset link is on its way.');
   };
 
   const handleLogout = async () => {
@@ -494,6 +531,35 @@ const AdminPage: React.FC = () => {
     return <div className="min-h-screen bg-slate-50 flex items-center justify-center text-slate-500">Loading…</div>;
   }
 
+  if (isAuthenticated && needsNewPassword) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4">
+        <div className="bg-white p-8 rounded-2xl shadow-xl max-w-md w-full border border-slate-100">
+          <h1 className="text-2xl font-bold text-mh-dark text-center mb-2">Set your password</h1>
+          <p className="text-slate-500 text-center mb-8">Choose a password for your admin account (at least 10 characters).</p>
+          <form onSubmit={handleSetPassword} className="space-y-6">
+            <div>
+              <label htmlFor="new-password" className="block text-sm font-bold text-mh-dark mb-2">New password</label>
+              <input id="new-password" type="password" autoComplete="new-password" value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)} required
+                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-mh-green focus:ring-2 focus:ring-mh-green/20 outline-none" />
+            </div>
+            <div>
+              <label htmlFor="new-password-2" className="block text-sm font-bold text-mh-dark mb-2">Repeat password</label>
+              <input id="new-password-2" type="password" autoComplete="new-password" value={newPassword2}
+                onChange={(e) => setNewPassword2(e.target.value)} required
+                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-mh-green focus:ring-2 focus:ring-mh-green/20 outline-none" />
+              {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
+            </div>
+            <button type="submit" className="w-full bg-mh-dark text-white py-3 rounded-xl font-bold hover:bg-slate-800 transition-colors">
+              Save password
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4">
@@ -546,9 +612,12 @@ const AdminPage: React.FC = () => {
             </button>
           </form>
           
-          <p className="text-center text-xs text-slate-400 mt-6">
-            Admin accounts are managed in Supabase Authentication.
-          </p>
+          <div className="text-center mt-6">
+            <button type="button" onClick={handleForgotPassword} className="text-sm text-slate-500 hover:text-mh-dark underline">
+              Forgot password?
+            </button>
+            {notice && <p className="text-sm text-mh-dark mt-3">{notice}</p>}
+          </div>
         </div>
       </div>
     );
