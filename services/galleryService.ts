@@ -183,14 +183,13 @@ export const GalleryService = {
     }
 
     try {
-      const { data, error } = await supabase
+      // Visitors may submit but cannot read pending items back (database policy), so no .select() here.
+      const { error } = await supabase
         .from('gallery')
-        .insert([{ ...payloadToInsert, status: 'pending' }])
-        .select()
-        .single();
-      
+        .insert([{ ...payloadToInsert, status: 'pending' }]);
+
       if (error) throw error;
-      return data as GalleryItem;
+      return newItem;
     } catch (e: any) {
       if (e.message?.includes('Failed to fetch')) {
         throw new Error('서버(Supabase)에 연결할 수 없습니다. Supabase 프로젝트가 일시 중지(Paused)되었는지 확인해주세요.');

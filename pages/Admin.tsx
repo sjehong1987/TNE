@@ -6,11 +6,31 @@ import { Check, Trash2, RefreshCw, AlertCircle, Lock, LogIn, Plus, Edit2, X, Upl
 import { useCustomLogo } from '../hooks/useCustomLogo';
 import { IMAGES } from '../images';
 import Logo from '../components/Logo';
+import { supabase, isSupabaseConnected } from '../services/supabase';
 
 const AdminPage: React.FC = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
+
+  // Supabase Auth session: the database only accepts admin changes from a signed-in admin account.
+  useEffect(() => {
+    if (!isSupabaseConnected) {
+      setAuthChecked(true);
+      return;
+    }
+    supabase.auth.getSession().then(({ data }) => {
+      setIsAuthenticated(!!data.session);
+      setAuthChecked(true);
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsAuthenticated(!!session);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, []);
   
   // Gallery State
   const [galleryItems, setGalleryItems] = useState<GalleryItem[]>([]);
@@ -114,14 +134,26 @@ const AdminPage: React.FC = () => {
     }
   }, [isAuthenticated]);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === 'coreq2026') {
-      setIsAuthenticated(true);
-      setError('');
-    } else {
-      setError('Incorrect password');
+    if (!isSupabaseConnected) {
+      setError('Database connection is not configured.');
+      return;
     }
+    setIsLoggingIn(true);
+    setError('');
+    const { error: signInError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    setIsLoggingIn(false);
+    if (signInError) {
+      setError('Incorrect email or password');
+      return;
+    }
+    setPassword('');
+  };
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    setIsAuthenticated(false);
   };
 
   const loadData = async () => {
@@ -458,6 +490,10 @@ const AdminPage: React.FC = () => {
     }
   };
 
+  if (!authChecked) {
+    return <div className="min-h-screen bg-slate-50 flex items-center justify-center text-slate-500">Loading…</div>;
+  }
+
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4">
@@ -467,34 +503,51 @@ const AdminPage: React.FC = () => {
               <Lock className="w-8 h-8" />
             </div>
             <h1 className="text-2xl font-bold text-mh-dark">Admin Access</h1>
-            <p className="text-slate-500 mt-2">Please enter the password to access the dashboard.</p>
+            <p className="text-slate-500 mt-2">Sign in with your administrator account.</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-6">
             <div>
-              <label className="block text-sm font-bold text-mh-dark mb-2">Password</label>
+              <label htmlFor="admin-email" className="block text-sm font-bold text-mh-dark mb-2">Email</label>
               <input
+                id="admin-email"
+                type="email"
+                autoComplete="username"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-mh-green focus:ring-2 focus:ring-mh-green/20 outline-none transition-all"
+                placeholder="you@coreq.co.nz"
+                autoFocus
+                required
+              />
+            </div>
+            <div>
+              <label htmlFor="admin-password" className="block text-sm font-bold text-mh-dark mb-2">Password</label>
+              <input
+                id="admin-password"
                 type="password"
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-mh-green focus:ring-2 focus:ring-mh-green/20 outline-none transition-all"
                 placeholder="Enter password"
-                autoFocus
+                required
               />
               {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
             </div>
             
             <button
               type="submit"
-              className="w-full bg-mh-dark text-white py-3 rounded-xl font-bold hover:bg-slate-800 transition-colors flex items-center justify-center gap-2"
+              disabled={isLoggingIn}
+              className="w-full bg-mh-dark text-white py-3 rounded-xl font-bold hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 disabled:opacity-60"
             >
               <LogIn className="w-4 h-4" />
-              Login
+              {isLoggingIn ? 'Signing in…' : 'Login'}
             </button>
           </form>
           
           <p className="text-center text-xs text-slate-400 mt-6">
-            Please enter your administrator password to continue.
+            Admin accounts are managed in Supabase Authentication.
           </p>
         </div>
       </div>
@@ -512,6 +565,12 @@ const AdminPage: React.FC = () => {
             <p className="text-slate-500">Manage your website content</p>
           </div>
           <div className="flex flex-wrap gap-2">
+             <button
+               onClick={handleLogout}
+               className="flex items-center gap-2 text-sm bg-mh-dark text-white px-3 py-2 rounded-lg hover:bg-slate-800 transition-colors shadow-sm"
+             >
+               Log out
+             </button>
              <button 
                onClick={handleExportData}
                className="flex items-center gap-2 text-sm bg-white border border-slate-200 text-slate-600 px-3 py-2 rounded-lg hover:bg-slate-50 transition-colors shadow-sm"
